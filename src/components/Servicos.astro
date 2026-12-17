@@ -1,6 +1,5 @@
 ---
 import WhatsAppButton from "./WhatsAppButton.astro";
-import ImagePlaceholder from "./ImagePlaceholder.astro";
 ---
 
 <section id="servicos" class="bg-marfim py-24 md:py-32">
@@ -46,7 +45,19 @@ import ImagePlaceholder from "./ImagePlaceholder.astro";
         />
       </div>
       <div class="reveal order-1 lg:order-2">
-        <ImagePlaceholder label="Render ou foto de projeto de pré-construção" ratio="4/3" />
+        <div class="relative">
+          <img
+            src="/photos/servicos-preconstrucao.webp"
+            alt="Renderização de interior de residência em pré-construção, com vista para campo de golfe e baía"
+            width="1200"
+            height="900"
+            loading="lazy"
+            class="w-full h-auto aspect-[4/3] object-cover"
+          />
+          <p class="absolute bottom-0 inset-x-0 bg-verde-noite/70 px-3 py-1.5 text-[10px] tracking-wide text-marfim/90">
+            Renderização conceitual do incorporador, sujeita a alterações
+          </p>
+        </div>
       </div>
     </div>
 
@@ -56,8 +67,15 @@ import ImagePlaceholder from "./ImagePlaceholder.astro";
 
     <!-- Alto padrão -->
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-      <div class="reveal">
-        <ImagePlaceholder label="Foto de imóvel de alto padrão pronto" ratio="4/3" />
+      <div class="reveal border border-latao/50">
+        <img
+          src="/photos/servicos-imovel-pronto.webp"
+          alt="Roger Silva em terraço de prédio de alto padrão, com vista para o skyline de Miami"
+          width="1200"
+          height="900"
+          loading="lazy"
+          class="w-full h-auto aspect-[4/3] object-cover"
+        />
       </div>
       <div class="reveal">
         <p class="eyebrow text-musgo mb-4">02 · Imóveis prontos e de alto padrão</p>

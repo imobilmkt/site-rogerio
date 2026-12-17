@@ -26,3 +26,7 @@ pnpm-debug.log*
 # internal client source docs (not part of the site)
 Meeting Transcription.txt
 Roger Silva — Identidade visual - Manual da marca.html
+
+# internal sales/marketing source materials (not part of the site)
+Floor Plan Navigator *.pdf
+Gaia Sales Presentation*.pptx

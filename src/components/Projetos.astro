@@ -1,12 +1,34 @@
 ---
-import ImagePlaceholder from "./ImagePlaceholder.astro";
 import WhatsAppButton from "./WhatsAppButton.astro";
 
 const projetos = [
-  { label: "[NOME DO PROJETO 1 — a confirmar com o Roger]", tag: "Pré-construção" },
-  { label: "[NOME DO PROJETO 2 — a confirmar com o Roger]", tag: "Pré-construção" },
-  { label: "[NOME DO PROJETO 3 — a confirmar com o Roger]", tag: "Alto padrão" },
-  { label: "[NOME DO PROJETO 4 — a confirmar com o Roger]", tag: "Alto padrão" },
+  {
+    name: "619 Brickell by Nobu",
+    location: "Brickell · Miami, FL",
+    image: "/photos/projetos/619-brickell-nobu.webp",
+    tag: "Pré-construção",
+    description:
+      "Projeto arquitetônico de Foster + Partners na Brickell Avenue, de frente para a Biscayne Bay. Unidades de 1 a 5 quartos, de 1.189 a 5.534 pés² (110 a 514 m²). Nome usado sob licença da Nobu Hospitality; incorporação de 13th Floor Investments e Key International, comercialização ONE Sotheby's International Realty.",
+    whatsapp: "Olá Roger! Quero saber mais sobre o 619 Brickell by Nobu.",
+  },
+  {
+    name: "Gaia Residences",
+    location: "Hollywood, FL",
+    image: "/photos/projetos/gaia-residences.webp",
+    tag: "Pré-construção",
+    description:
+      "238 residências em uma torre de 18 andares ao lado do Hollywood Beach Golf Club, entre Miami e Fort Lauderdale. Studios a 3 quartos, de 564 a 1.300 pés² (52 a 121 m²), com clube de golfe e clube de praia exclusivos para moradores. Incorporação da Alta Developers.",
+    whatsapp: "Olá Roger! Quero saber mais sobre o Gaia Residences, em Hollywood.",
+  },
+  {
+    name: "Kempinski Residences Miami Design District",
+    location: "Miami Design District",
+    image: "/photos/projetos/kempinski-design-district.webp",
+    tag: "Alto padrão",
+    description:
+      "Duas torres de 23 andares no Design District, de frente para a Biscayne Bay. Unidades de 2 a 4 quartos (+ den), de 2.151 a 3.102 pés² (200 a 288 m²), 8 coberturas com piscina privativa. Marca hoteleira fundada em 1872; incorporação Biscayne Residences Holdings, em parceria com Kempinski, DaGrosa Capital Development Partners, arquitetura Arquitectonica e interiores Rockwell Group.",
+    whatsapp: "Olá Roger! Quero saber mais sobre o Kempinski Residences, no Design District.",
+  },
 ];
 ---
 
@@ -15,35 +37,59 @@ const projetos = [
     <div class="max-w-2xl reveal">
       <p class="eyebrow text-verde-roger mb-5">Projetos</p>
       <h2 class="font-serif text-[clamp(2rem,4vw,2.8rem)] text-verde-noite leading-tight">
-        Projetos selecionados por Roger — dois de padrão A, dois de padrão B.
+        Lançamentos que Roger acompanha de perto, visitados e verificados pessoalmente por ele.
       </h2>
       <p class="mt-5 text-corpo leading-relaxed">
-        Roger trabalha hoje com uma curadoria enxuta de projetos, de diferentes faixas de entrada,
-        todos visitados e verificados pessoalmente por ele. Os projetos abaixo estão pendentes de
-        confirmação de nome e material visual — fale com Roger para receber a seleção atual.
+        Esta é a curadoria atual de Roger — de diferentes faixas de entrada e incorporadoras. A
+        seleção muda com o tempo; fale com ele para confirmar disponibilidade, valores e condições
+        de pagamento atualizadas.
       </p>
     </div>
 
-    <div class="mt-14 grid sm:grid-cols-2 gap-8">
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
       {
         projetos.map((p, i) => (
-          <div class="reveal border border-pedra" style={`transition-delay:${(i % 2) * 90}ms`}>
-            <ImagePlaceholder label={p.label} ratio="16/10" class="border-0" />
-            <div class="p-6">
-              <p class="eyebrow text-musgo">{p.tag}</p>
-              <p class="mt-2 text-corpo-secundario text-sm">
-                Detalhes, localização e condições sob consulta direta com Roger.
+          <div class="reveal border border-pedra bg-white flex flex-col" style={`transition-delay:${(i % 3) * 90}ms`}>
+            <div class="relative">
+              <img
+                src={p.image}
+                alt={`Renderização do empreendimento ${p.name}`}
+                width="1200"
+                height="750"
+                loading="lazy"
+                class="w-full h-auto aspect-[16/10] object-cover"
+              />
+              <p class="absolute bottom-0 inset-x-0 bg-verde-noite/70 px-3 py-1.5 text-[10px] tracking-wide text-marfim/90">
+                Renderização conceitual do incorporador, sujeita a alterações
               </p>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="eyebrow text-musgo">{p.location}</p>
+              <h3 class="mt-2 font-serif text-xl text-verde-noite">{p.name}</h3>
+              <p class="mt-1 text-xs uppercase tracking-wide text-latao">{p.tag}</p>
+              <p class="mt-3 text-sm text-corpo-secundario leading-relaxed flex-1">
+                {p.description}
+              </p>
+              <WhatsAppButton message={p.whatsapp} variant="secondary" label="Perguntar a Roger" class="mt-5 self-start" />
             </div>
           </div>
         ))
       }
     </div>
 
-    <div class="mt-14 reveal">
+    <p class="mt-10 text-xs text-corpo-secundario/80 leading-relaxed max-w-3xl reveal">
+      Os empreendimentos acima pertencem a incorporadoras independentes e são apresentados aqui a
+      título informativo, com base em material oficial de divulgação. Imagens, plantas, valores,
+      prazos e condições são de responsabilidade de cada incorporadora, podem mudar sem aviso prévio
+      e devem ser confirmados nos documentos oficiais do empreendimento antes de qualquer decisão de
+      compra. Roger Silva atua como corretor nessas transações e não é o incorporador de nenhum dos
+      projetos listados.
+    </p>
+
+    <div class="mt-10 reveal">
       <WhatsAppButton
         message="Olá Roger! Pode me enviar a seleção atual de projetos de pré-construção e alto padrão?"
-        label="Pedir a seleção de projetos"
+        label="Pedir a seleção completa de projetos"
       />
     </div>
   </div>

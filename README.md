@@ -52,21 +52,46 @@ Tudo que está entre colchetes no site, ou listado abaixo, depende de informaç�
 
 1. **Nº da licença de corretor do Roger na Flórida** — aparece como `[Nº DA LICENÇA]` no
    rodapé e na seção "Sobre".
-2. **Fotos profissionais do Roger** — bloco placeholder "Retrato do Roger Silva" na seção
-   Sobre. Nenhuma foto dele estava na pasta do projeto.
-3. **Fotos/renders dos projetos de pré-construção e de imóveis de alto padrão** — blocos
-   placeholder na seção Serviços e nos 4 cards da seção Projetos.
-4. **Nomes exatos dos projetos de pré-construção** citados na reunião (grafia incerta por
-   erro de transcrição automática) — hoje aparecem como `[NOME DO PROJETO 1..4 — a confirmar
-   com o Roger]`.
-5. **Depoimentos reais com autorização do cliente** — 3 blocos placeholder
+2. ~~Fotos profissionais do Roger~~ — resolvido: fotos reais dele em `public/photos/` (Hero,
+   Sobre). A seção Serviços usa uma foto real de uma cozinha de alto padrão visitada por ele
+   (`servicos-imovel-pronto.webp`, recortada para remover a placa "Display Kitchen" do estande
+   de vendas visível na foto original).
+3. **Um 4º projeto na seção Projetos** — removido o card placeholder; a seção hoje mostra só
+   os 3 projetos confirmados. Adicionar um 4º quando houver catálogo/material oficial.
+4. **Depoimentos reais com autorização do cliente** — 3 blocos placeholder
    `[DEPOIMENTO REAL]` / `[NOME DO CLIENTE]` na seção Depoimentos. Não publicar nada ali sem
    autorização explícita de quem depõe.
-6. **Vídeos institucionais/depoimento em vídeo** — mencionados na reunião como planejados,
+5. **Vídeos institucionais/depoimento em vídeo** — mencionados na reunião como planejados,
    ainda não gravados. Não incluídos nesta versão do site.
-7. **Endereço físico** — não foi fornecido na reunião; necessário para o Google Meu Negócio
+6. **Endereço físico** — não foi fornecido na reunião; necessário para o Google Meu Negócio
    (fora do escopo deste site, mas relacionado).
+7. **Preço e data de entrega do Kempinski Residences Miami Design District** — não são
+   públicos (o site oficial do empreendimento direciona para a equipe de vendas). O valor de
+   "a partir de US$ 4 milhões" citado por Roger na reunião é uma estimativa dele, não um preço
+   oficial publicado — não está no site.
+8. **Atribuição de incorporador do Kempinski Residences** — o site oficial do empreendimento
+   tem uma inconsistência entre a página de FAQ (cita a DaGrosa Capital Development como
+   incorporadora) e o disclaimer legal (que nomeia a Biscayne Residences Holdings LLC como
+   incorporadora e exclui a DaGrosa). O site usa a versão do disclaimer legal; vale confirmar
+   com o Roger/incorporadora antes de qualquer peça impressa ou paga.
 
 Confirmado com o cliente: idioma único pt-BR, sem formulário de contato (CTA direto para
 WhatsApp em todas as seções), e-mail de contato `roger@rogermiami.com`, brokerage
 "The Florida Lounge Realty".
+
+## Projetos (seção "Projetos")
+
+Conteúdo extraído de material oficial fornecido pelo cliente (catálogos em PDF/PPTX) e do
+site oficial de um dos empreendimentos — não são textos inventados:
+
+- **619 Brickell by Nobu** (Brickell, Miami) — fonte: catálogo `Floor Plan Navigator .pdf`
+  (não versionado no git — ver `.gitignore`).
+- **Gaia Residences** (Hollywood, FL) — fonte: `Gaia Sales Presentation - English 8.4.pptx`
+  (não versionado no git — arquivo de ~900MB por causa de um vídeo embutido).
+- **Kempinski Residences Miami Design District** (Miami Design District) — fonte:
+  https://bio.site/kempinskidesigndistrict e https://kempinskidesigndistrict.com/.
+
+Os catálogos originais (PDF/PPTX) ficam na raiz do projeto, mas estão no `.gitignore` por
+serem material comercial do incorporador, não do site do Roger. As imagens já tratadas
+(cortadas, com o aviso "renderização conceitual, sujeita a alterações") estão em
+`public/photos/projetos/` e essas sim fazem parte do site.
