@@ -33,11 +33,11 @@ import MonogramPattern from "./MonogramPattern.astro";
         </a>
       </div>
 
-      <div class="mt-16 flex flex-wrap gap-x-10 gap-y-4 text-sm text-salvia">
+      <div class="mt-16 flex flex-wrap items-center gap-x-3 gap-y-3 text-sm text-salvia">
         <span>Pré-construção</span>
-        <span class="hidden sm:inline text-latao">·</span>
+        <span class="text-latao">·</span>
         <span>Imóveis de alto padrão</span>
-        <span class="hidden sm:inline text-latao">·</span>
+        <span class="text-latao">·</span>
         <span>Atendimento 100% em português</span>
       </div>
     </div>
@@ -46,6 +46,8 @@ import MonogramPattern from "./MonogramPattern.astro";
       <div class="max-w-xs sm:max-w-sm mx-auto lg:max-w-none lg:mx-0 border border-latao/50">
         <img
           src="/photos/roger-hero.webp"
+          srcset="/photos/roger-hero-640.webp 640w, /photos/roger-hero.webp 860w"
+          sizes="(min-width: 1024px) 480px, (min-width: 640px) 384px, 320px"
           alt="Roger Silva, corretor de imóveis em Miami"
           width="860"
           height="1075"

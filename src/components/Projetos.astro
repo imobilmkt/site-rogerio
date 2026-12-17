@@ -53,6 +53,8 @@ const projetos = [
             <div class="relative">
               <img
                 src={p.image}
+                srcset={`${p.image.replace(".webp", "-700.webp")} 700w, ${p.image} 1200w`}
+                sizes="(min-width: 1024px) 362px, (min-width: 640px) 50vw, 100vw"
                 alt={`Renderização do empreendimento ${p.name}`}
                 width="1200"
                 height="750"
