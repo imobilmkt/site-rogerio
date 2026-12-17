@@ -1,0 +1,95 @@
+---
+import WhatsAppButton from "./WhatsAppButton.astro";
+import ImagePlaceholder from "./ImagePlaceholder.astro";
+---
+
+<section id="servicos" class="bg-marfim py-24 md:py-32">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <p class="eyebrow text-verde-roger mb-5">Serviços</p>
+      <h2 class="font-serif text-[clamp(2rem,4vw,2.8rem)] text-verde-noite leading-tight">
+        Duas formas de investir em Miami com Roger.
+      </h2>
+    </div>
+
+    <!-- Pré-construção -->
+    <div class="mt-20 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div class="reveal order-2 lg:order-1">
+        <p class="eyebrow text-musgo mb-4">01 · Pré-construção</p>
+        <h3 class="font-serif text-2xl md:text-3xl text-verde-noite">
+          Compre na planta, com curadoria antes de qualquer reserva.
+        </h3>
+        <p class="mt-5 text-corpo leading-relaxed">
+          Roger faz a triagem do incorporador, da equipe de vendas e da localização antes de
+          apresentar qualquer projeto. Ele só recomenda construtoras com histórico comprovado na
+          região — nunca um primeiro projeto de quem nunca construiu em Miami.
+        </p>
+        <ul class="mt-6 space-y-3 text-corpo">
+          <li class="flex gap-3">
+            <span class="text-latao mt-1">—</span>
+            <span>Preço fixo hoje, abaixo do valor de um imóvel pronto equivalente</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-latao mt-1">—</span>
+            <span>Pagamento parcelado ao longo da obra, sem financiamento bancário nessa fase</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-latao mt-1">—</span>
+            <span>Acompanhamento de cada etapa, com explicação honesta sobre atrasos de obra</span>
+          </li>
+        </ul>
+        <WhatsAppButton
+          message="Olá Roger! Quero entender melhor como funciona comprar na planta (pré-construção)."
+          label="Quero saber sobre pré-construção"
+          variant="secondary"
+          class="mt-8 border-verde-roger text-verde-roger"
+        />
+      </div>
+      <div class="reveal order-1 lg:order-2">
+        <ImagePlaceholder label="Render ou foto de projeto de pré-construção" ratio="4/3" />
+      </div>
+    </div>
+
+    <div class="divider-fio my-20 md:my-24">
+      <img src="/logo/RogerSilva_monograma_verde.svg" alt="" aria-hidden="true" class="w-6 h-6 opacity-60" />
+    </div>
+
+    <!-- Alto padrão -->
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div class="reveal">
+        <ImagePlaceholder label="Foto de imóvel de alto padrão pronto" ratio="4/3" />
+      </div>
+      <div class="reveal">
+        <p class="eyebrow text-musgo mb-4">02 · Imóveis prontos e de alto padrão</p>
+        <h3 class="font-serif text-2xl md:text-3xl text-verde-noite">
+          Para morar, para investir, ou para os dois.
+        </h3>
+        <p class="mt-5 text-corpo leading-relaxed">
+          Roger também atua na venda de imóveis prontos — residenciais, comerciais e terrenos —
+          sempre dentro das áreas de Miami que conhece pessoalmente. O processo é todo feito à
+          distância, com contrato eletrônico, para quem compra do Brasil sem precisar viajar.
+        </p>
+        <ul class="mt-6 space-y-3 text-corpo">
+          <li class="flex gap-3">
+            <span class="text-latao mt-1">—</span>
+            <span>Acesso transparente ao sistema de preços — sem margem oculta</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-latao mt-1">—</span>
+            <span>Orientação clara sobre regras locais (aluguel, HOA, idade mínima, uso)</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-latao mt-1">—</span>
+            <span>Assinatura remota, sem necessidade de presença física nos EUA</span>
+          </li>
+        </ul>
+        <WhatsAppButton
+          message="Olá Roger! Tenho interesse em um imóvel pronto / de alto padrão em Miami."
+          label="Quero saber sobre imóveis prontos"
+          variant="secondary"
+          class="mt-8 border-verde-roger text-verde-roger"
+        />
+      </div>
+    </div>
+  </div>
+</section>

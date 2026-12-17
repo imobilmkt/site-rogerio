@@ -1,0 +1,117 @@
+---
+import WhatsAppButton from "./WhatsAppButton.astro";
+
+const navItems = [
+  { href: "#sobre", label: "Sobre" },
+  { href: "#servicos", label: "Serviços" },
+  { href: "#como-funciona", label: "Como funciona" },
+  { href: "#projetos", label: "Projetos" },
+  { href: "#faq", label: "Perguntas" },
+];
+---
+
+<header class="sticky top-0 z-50 bg-marfim/95 backdrop-blur border-b border-pedra">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8 h-20 flex items-center justify-between">
+    <a href="#topo" class="shrink-0" aria-label="Roger Silva — início">
+      <img
+        src="/logo/RogerSilva_assinatura-horizontal_verde.svg"
+        alt="Roger Silva"
+        class="h-10 w-auto sm:h-12"
+        width="300"
+        height="140"
+      />
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-8" aria-label="Navegação principal">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="font-sans text-sm tracking-wide text-corpo hover:text-verde-roger transition-colors"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden lg:block">
+      <WhatsAppButton message="Olá Roger! Vim pelo site e gostaria de falar com você." label="WhatsApp" />
+    </div>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-verde-roger text-verde-roger"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Abrir menu"
+    >
+      <svg id="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+      </svg>
+      <svg id="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="hidden" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div
+  id="mobile-menu"
+  class="lg:hidden hidden fixed top-20 right-0 bottom-0 left-0 z-40 bg-verde-noite text-marfim on-dark"
+>
+  <nav class="flex flex-col h-full px-8 py-10 gap-7" aria-label="Navegação móvel">
+    {
+      navItems.map((item) => (
+        <a
+          href={item.href}
+          class="font-serif italic text-3xl"
+          data-mobile-link
+        >
+          {item.label}
+        </a>
+      ))
+    }
+    <div class="mt-auto pt-6 border-t border-latao/30 flex flex-col gap-4">
+      <WhatsAppButton
+        message="Olá Roger! Vim pelo site e gostaria de falar com você."
+        label="Falar no WhatsApp agora"
+        class="w-full"
+      />
+      <a href="tel:+17865644310" class="eyebrow text-salvia text-center">(786) 564-4310</a>
+    </div>
+  </nav>
+</div>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const iconOpen = document.getElementById("icon-open");
+  const iconClose = document.getElementById("icon-close");
+
+  function closeMenu() {
+    menu?.classList.add("hidden");
+    toggle?.setAttribute("aria-expanded", "false");
+    iconOpen?.classList.remove("hidden");
+    iconClose?.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  function openMenu() {
+    menu?.classList.remove("hidden");
+    toggle?.setAttribute("aria-expanded", "true");
+    iconOpen?.classList.add("hidden");
+    iconClose?.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  toggle?.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    expanded ? closeMenu() : openMenu();
+  });
+
+  menu?.querySelectorAll("[data-mobile-link]").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+</script>

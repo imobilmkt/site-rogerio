@@ -1,0 +1,50 @@
+---
+import ImagePlaceholder from "./ImagePlaceholder.astro";
+import WhatsAppButton from "./WhatsAppButton.astro";
+
+const projetos = [
+  { label: "[NOME DO PROJETO 1 — a confirmar com o Roger]", tag: "Pré-construção" },
+  { label: "[NOME DO PROJETO 2 — a confirmar com o Roger]", tag: "Pré-construção" },
+  { label: "[NOME DO PROJETO 3 — a confirmar com o Roger]", tag: "Alto padrão" },
+  { label: "[NOME DO PROJETO 4 — a confirmar com o Roger]", tag: "Alto padrão" },
+];
+---
+
+<section id="projetos" class="bg-marfim py-24 md:py-32">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <p class="eyebrow text-verde-roger mb-5">Projetos</p>
+      <h2 class="font-serif text-[clamp(2rem,4vw,2.8rem)] text-verde-noite leading-tight">
+        Projetos selecionados por Roger — dois de padrão A, dois de padrão B.
+      </h2>
+      <p class="mt-5 text-corpo leading-relaxed">
+        Roger trabalha hoje com uma curadoria enxuta de projetos, de diferentes faixas de entrada,
+        todos visitados e verificados pessoalmente por ele. Os projetos abaixo estão pendentes de
+        confirmação de nome e material visual — fale com Roger para receber a seleção atual.
+      </p>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 gap-8">
+      {
+        projetos.map((p, i) => (
+          <div class="reveal border border-pedra" style={`transition-delay:${(i % 2) * 90}ms`}>
+            <ImagePlaceholder label={p.label} ratio="16/10" class="border-0" />
+            <div class="p-6">
+              <p class="eyebrow text-musgo">{p.tag}</p>
+              <p class="mt-2 text-corpo-secundario text-sm">
+                Detalhes, localização e condições sob consulta direta com Roger.
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 reveal">
+      <WhatsAppButton
+        message="Olá Roger! Pode me enviar a seleção atual de projetos de pré-construção e alto padrão?"
+        label="Pedir a seleção de projetos"
+      />
+    </div>
+  </div>
+</section>

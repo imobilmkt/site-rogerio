@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  /* Cores — Manual de marca Roger Silva */
+  --color-verde-roger: #15392c;
+  --color-verde-noite: #0c1f18;
+  --color-musgo: #2e5545;
+  --color-salvia: #9fb3a6;
+  --color-marfim: #f3f0e8;
+  --color-pedra: #d5d0c3;
+  --color-latao: #b8a07a;
+  --color-painel: #ece8de;
+  --color-corpo: #2b3a33;
+  --color-corpo-secundario: #4a5d53;
+
+  /* Tipografia */
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+
+  /* Movimento */
+  --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-marfim);
+    color: var(--color-corpo);
+    font-family: var(--font-sans);
+    font-weight: 300;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-musgo);
+    color: var(--color-marfim);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-verde-roger);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-latao);
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    background-color: var(--color-verde-roger);
+    color: var(--color-marfim);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 1.05em 2em;
+    border: 1px solid var(--color-verde-roger);
+    transition: background-color 0.3s var(--ease-brand), color 0.3s var(--ease-brand);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-musgo);
+    border-color: var(--color-musgo);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    background-color: transparent;
+    color: inherit;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 1.05em 2em;
+    border: 1px solid currentColor;
+    transition: opacity 0.3s var(--ease-brand);
+  }
+
+  .btn-secondary:hover {
+    opacity: 0.7;
+  }
+
+  .divider-fio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .divider-fio::before,
+  .divider-fio::after {
+    content: "";
+    height: 1px;
+    width: 100%;
+    max-width: 5rem;
+    background-color: var(--color-latao);
+  }
+
+  /* Conteúdo sempre visível por padrão (sem JS, ou antes do script rodar).
+     Só fica oculto e animado quando o <html> ganha a classe "js-reveal". */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s var(--ease-brand), transform 0.6s var(--ease-brand);
+  }
+
+  .js-reveal .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js-reveal .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}

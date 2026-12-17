@@ -1,0 +1,34 @@
+---
+import WhatsAppButton from "./WhatsAppButton.astro";
+import MonogramPattern from "./MonogramPattern.astro";
+import { SITE } from "../lib/site";
+---
+
+<section id="contato" class="relative bg-verde-noite text-marfim on-dark py-24 md:py-32 overflow-hidden">
+  <MonogramPattern id="contato" color="#F3F0E8" opacity={0.035} size={320} class="hidden md:block" />
+
+  <div class="relative mx-auto max-w-3xl px-6 lg:px-8 text-center">
+    <p class="eyebrow text-latao mb-6">Vamos conversar</p>
+    <h2 class="font-serif text-[clamp(2rem,5vw,3.2rem)] leading-tight">
+      Olho no olho, sem empolgação artificial. <br class="hidden sm:block" />
+      <span class="italic text-salvia">Vamos nivelar o que é real sobre Miami.</span>
+    </h2>
+    <p class="mt-6 text-salvia font-light max-w-xl mx-auto">
+      Mande uma mensagem agora e converse diretamente com Roger pelo WhatsApp — o mesmo canal que
+      ele usa o dia inteiro para atender quem está no Brasil.
+    </p>
+
+    <div class="mt-10 flex justify-center">
+      <WhatsAppButton
+        message="Olá Roger! Vim pelo site e gostaria de conversar sobre comprar em Miami."
+        label="Falar com o Roger agora"
+      />
+    </div>
+
+    <div class="mt-14 flex flex-wrap justify-center gap-x-10 gap-y-3 text-sm text-salvia">
+      <a href="tel:+17865644310" class="hover:text-marfim transition-colors">{SITE.phoneDisplay}</a>
+      <a href={`mailto:${SITE.email}`} class="hover:text-marfim transition-colors">{SITE.email}</a>
+      <span>{SITE.locality}</span>
+    </div>
+  </div>
+</section>

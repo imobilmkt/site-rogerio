@@ -1,0 +1,34 @@
+---
+import { SITE } from "../lib/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-verde-roger text-marfim on-dark">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8 py-14">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+      <img
+        src="/logo/RogerSilva_assinatura-horizontal_marfim.svg"
+        alt="Roger Silva"
+        class="h-9 w-auto"
+        width="260"
+        height="120"
+      />
+      <nav class="flex flex-wrap gap-x-8 gap-y-2 text-sm text-salvia" aria-label="Navegação do rodapé">
+        <a href="#sobre" class="hover:text-marfim transition-colors">Sobre</a>
+        <a href="#servicos" class="hover:text-marfim transition-colors">Serviços</a>
+        <a href="#como-funciona" class="hover:text-marfim transition-colors">Como funciona</a>
+        <a href="#projetos" class="hover:text-marfim transition-colors">Projetos</a>
+        <a href="#faq" class="hover:text-marfim transition-colors">Perguntas</a>
+        <a href="#contato" class="hover:text-marfim transition-colors">Contato</a>
+      </nav>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-latao/30 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-xs text-salvia">
+      <p>
+        © {year} Roger Silva. Corretor de imóveis licenciado no estado da Flórida, afiliado à{" "}
+        {SITE.brokerage}. Nº da licença: [Nº DA LICENÇA].
+      </p>
+      <p>{SITE.locality} · {SITE.phoneDisplay} · {SITE.email}</p>
+    </div>
+  </div>
+</footer>

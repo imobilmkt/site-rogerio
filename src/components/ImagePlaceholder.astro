@@ -1,0 +1,18 @@
+---
+interface Props {
+  label: string;
+  ratio?: string;
+  tone?: "pedra" | "musgo";
+  class?: string;
+}
+
+const { label, ratio = "4/5", tone = "pedra", class: className = "" } = Astro.props;
+const bg = tone === "musgo" ? "bg-musgo text-marfim" : "bg-pedra text-corpo-secundario";
+---
+
+<div
+  class={`flex items-center justify-center border border-latao/40 ${bg} ${className}`}
+  style={`aspect-ratio:${ratio};`}
+>
+  <span class="eyebrow px-6 text-center opacity-70">{label}</span>
+</div>

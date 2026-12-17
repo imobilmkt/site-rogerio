@@ -1,0 +1,58 @@
+---
+const faqs = [
+  {
+    q: "Qualquer imóvel em Miami pode ser alugado?",
+    a: "Não. Existem condomínios que proíbem aluguel por um ano, ou até proíbem para sempre — são voltados só para quem vai morar, não para investidor. Há também comunidades 55+ e imóveis que só podem ser comprados por quem tem 65 anos ou mais. Roger verifica isso antes de recomendar qualquer unidade, para você não comprar achando que vai alugar e descobrir depois que não pode.",
+  },
+  {
+    q: "Se a obra atrasar, devo me preocupar?",
+    a: "Atraso é comum em pré-construção e, segundo Roger, costuma ser estratégico: os incorporadores preferem trabalhar com capital próprio a dívida bancária. Enquanto a obra não avança, você não paga condomínio nem IPTU sobre a unidade. O importante é comprar de empresas sólidas, com histórico — aí o atraso não é motivo de pânico.",
+  },
+  {
+    q: "Preciso viajar aos Estados Unidos para comprar?",
+    a: "Na maioria dos casos, não. Hoje o processo pode ser feito a distância, com contrato eletrônico (assinatura digital). Alguns bancos, quando há financiamento, ainda pedem alguma forma de validação à distância, mas isso também já está mudando.",
+  },
+  {
+    q: "Qual a diferença entre reserva e contrato?",
+    a: "A reserva é só uma manifestação de interesse, com um sinal de US$ 5 mil a 10 mil, sem compromisso — tanto você quanto o incorporador podem cancelar sem explicação. O contrato vem depois, normalmente quando o projeto atinge cerca de 50% de vendas, e aí sim passa a existir compromisso firme de ambas as partes.",
+  },
+  {
+    q: "O corretor ganha a mesma coisa se eu comprar caro ou barato?",
+    a: "Sim — e é por isso que Roger não trabalha empurrando o imóvel mais caro. Ele diz claramente: só recomenda o que ele próprio compraria, e prefere que você espere do que compre algo que não é adequado para você.",
+  },
+  {
+    q: "Como funciona o atendimento, é só por WhatsApp?",
+    a: "Sim. Roger atende por WhatsApp o dia inteiro — é o canal mais prático para quem está no Brasil. Clique em qualquer botão do site para iniciar a conversa diretamente com ele.",
+  },
+];
+---
+
+<section id="faq" class="bg-painel py-24 md:py-32">
+  <div class="mx-auto max-w-4xl px-6 lg:px-8">
+    <div class="reveal">
+      <p class="eyebrow text-verde-roger mb-5">Perguntas frequentes</p>
+      <h2 class="font-serif text-[clamp(2rem,4vw,2.8rem)] text-verde-noite leading-tight">
+        O que Roger mais ouve de quem está começando.
+      </h2>
+    </div>
+
+    <div class="mt-14 divide-y divide-pedra border-t border-b border-pedra">
+      {
+        faqs.map((item) => (
+          <details class="group py-6">
+            <summary class="flex items-start justify-between gap-6 cursor-pointer list-none">
+              <span class="font-serif text-xl text-verde-noite">{item.q}</span>
+              <span
+                class="shrink-0 mt-1 text-verde-roger text-2xl leading-none transition-transform group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <p class="mt-4 text-corpo leading-relaxed max-w-2xl">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

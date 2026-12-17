@@ -1,0 +1,56 @@
+---
+import MonogramPattern from "./MonogramPattern.astro";
+
+const items = [
+  {
+    title: "Só vendo o que eu compraria",
+    text: "Antes de apresentar qualquer imóvel, Roger faz a própria due diligence: conhece o incorporador, a construtora e a região. Se não valer a pena, ele diz não — mesmo perdendo a venda.",
+  },
+  {
+    title: "O antes, o durante e o depois",
+    text: "O trabalho não termina na assinatura. Roger acompanha o processo inteiro e, em parceria com a esposa, cuida também do pós-venda: aluguel, inquilino e manutenção do imóvel.",
+  },
+  {
+    title: "Nivelamento antes da venda",
+    text: "Antes de qualquer oferta, uma conversa aberta de 30 a 40 minutos para alinhar expectativa com a realidade do mercado americano — sem empolgação artificial.",
+  },
+  {
+    title: "Conhecimento de campo, não de Google",
+    text: "Roger só atua em áreas que conhece pessoalmente, andando pela região e acompanhando os projetos de perto — não trabalha com cidades ou bairros que não visitou.",
+  },
+  {
+    title: "Transparência total de preço",
+    text: "Acesso direto ao sistema de preços do mercado: nenhuma margem oculta, nenhum valor inflado para o comprador brasileiro.",
+  },
+  {
+    title: "Visão de longo prazo",
+    text: "Roger prefere orientar para um horizonte de 5 anos ou mais, com sangue-frio diante de atrasos de obra e variações do mercado, a prometer ganho rápido.",
+  },
+];
+---
+
+<section class="relative bg-verde-roger text-marfim on-dark py-24 md:py-32 overflow-hidden">
+  <MonogramPattern id="diferenciais" color="#F3F0E8" opacity={0.04} size={300} class="hidden md:block" />
+
+  <div class="relative mx-auto max-w-6xl px-6 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <p class="eyebrow text-latao mb-5">Por que o Roger</p>
+      <h2 class="font-serif text-[clamp(2rem,4vw,2.8rem)] leading-tight">
+        Corretagem pensada para durar <span class="italic text-salvia">10, 20 anos</span> — não só
+        até a comissão.
+      </h2>
+    </div>
+
+    <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+      {
+        items.map((item, i) => (
+          <div class="reveal" style={`transition-delay:${(i % 3) * 90}ms`}>
+            <p class="font-serif text-xl mb-3">{item.title}</p>
+            <div class="divider-fio mb-4 justify-start [&::before]:max-w-10 [&::after]:hidden" />
+            <p class="text-salvia text-[15px] leading-relaxed font-light">{item.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

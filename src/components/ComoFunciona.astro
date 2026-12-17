@@ -1,0 +1,53 @@
+---
+const steps = [
+  {
+    n: "01",
+    title: "Reserva",
+    text: "Um sinal de US$ 5 mil a 10 mil garante sua posição no projeto. Nessa fase não existe compromisso de nenhuma das partes — você pode cancelar sem justificativa e recebe o valor de volta.",
+  },
+  {
+    n: "02",
+    title: "Contrato",
+    text: "Quando o incorporador atinge a faixa de 50% de vendas na reserva, o projeto avança para contrato. A partir daqui, o compromisso é firme — pagamento normalmente parcelado em torno de 10% por etapa (entrada, início da obra, estrutura), sem financiamento bancário nessa fase.",
+  },
+  {
+    n: "03",
+    title: "Construção",
+    text: "Atrasos são comuns nesta fase — e, segundo Roger, costumam ser estratégicos: os incorporadores preferem trabalhar com capital próprio a dívida bancária. Ele acompanha cada etapa e orienta para não entrar em pânico com o cronograma.",
+  },
+  {
+    n: "04",
+    title: "Entrega",
+    text: "Na entrega, você financia o saldo ou quita o imóvel. É também o momento de decidir entre morar, alugar ou vender — sempre com a orientação de Roger sobre o melhor momento de mercado.",
+  },
+];
+---
+
+<section id="como-funciona" class="bg-painel py-24 md:py-32">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <p class="eyebrow text-verde-roger mb-5">Como funciona a pré-construção</p>
+      <h2 class="font-serif text-[clamp(2rem,4vw,2.8rem)] text-verde-noite leading-tight">
+        Da reserva até as chaves, etapa por etapa.
+      </h2>
+    </div>
+
+    <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6">
+      {
+        steps.map((step, i) => (
+          <div class="reveal relative" style={`transition-delay:${i * 90}ms`}>
+            <p class="font-serif text-5xl text-pedra leading-none select-none">{step.n}</p>
+            <p class="font-serif text-xl text-verde-noite mt-3 mb-3">{step.title}</p>
+            <p class="text-corpo-secundario text-[15px] leading-relaxed">{step.text}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="mt-16 max-w-3xl text-sm text-corpo-secundario border-l border-latao pl-5 reveal">
+      "Futuro a Deus pertence, eu não leio bola de cristal" — Roger não promete valorização
+      garantida. Ele orienta a pensar em um horizonte de pelo menos 5 anos, administrando por
+      aluguel nos momentos de baixa e vendendo nos momentos de alta.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+---
+
+<section id="depoimentos" class="bg-marfim py-24 md:py-32">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <p class="eyebrow text-verde-roger mb-5">Depoimentos</p>
+      <h2 class="font-serif text-[clamp(2rem,4vw,2.8rem)] text-verde-noite leading-tight">
+        O que quem comprou com Roger tem a dizer.
+      </h2>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-8">
+      {
+        [1, 2, 3].map((i) => (
+          <div class="reveal border border-pedra p-8" style={`transition-delay:${(i - 1) * 90}ms`}>
+            <p class="font-serif italic text-lg text-corpo-secundario leading-relaxed">
+              [DEPOIMENTO REAL — aguardando autorização do cliente para publicação]
+            </p>
+            <p class="mt-6 eyebrow text-musgo">[NOME DO CLIENTE]</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
